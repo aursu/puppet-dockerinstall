@@ -24,6 +24,9 @@ class dockerinstall::params {
   $compose_checksum_command = 'sha256sum'
   $download_tmpdir          = '/tmp'
   $compose_binary_path      = '/usr/local/bin/docker-compose'
+  # Compose ships as a docker CLI plugin package in the Docker CE repository -
+  # same name on the rpm and the deb side
+  $compose_package_name     = 'docker-compose-plugin'
   $compose_rundir           = '/run/compose'
   $compose_plugin_path      = "${docker_plugins_dir}/docker-compose"
 

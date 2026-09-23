@@ -47,8 +47,13 @@ class dockerinstall::profile::decomission {
   }
   contain dockerinstall::service
 
+  # manage_binary is off by default, so removal has to be asked for explicitly:
+  # this is the one place that still knows about the standalone binary, and it
+  # is what takes a host that had it back off it.
   class { 'dockerinstall::compose':
-    binary_ensure => 'absent',
+    manage_binary  => true,
+    binary_ensure  => 'absent',
+    package_ensure => 'absent',
   }
 
   Class['dockerinstall::service']

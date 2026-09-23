@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented in this file.
 
+## Release 0.39.0
+
+**Breaking changes**
+
+* **The standalone Docker Compose binary is decomissioned.** `dockerinstall::compose` no longer
+  downloads `docker-compose` from GitHub releases: the new `manage_binary` parameter defaults to
+  `false`, and with it off the class declares nothing about `/usr/local/bin/docker-compose` or
+  about `/usr/libexec/docker/cli-plugins/docker-compose`. Compose now comes from the
+  `docker-compose-plugin` package in the Docker CE repository the daemon already comes from,
+  installed by the new `manage_package` (default `true`), and driven by the `composeplugin`
+  provider of `dockerservice`.
+
+  A node that had the binary keeps it - a class that no longer declares a file does not remove it.
+  To take it off, set `manage_binary => true` with `binary_ensure => 'absent'`, which is what
+  `dockerinstall::profile::decomission` now does; that profile also removes the package.
+
+  Set `manage_binary => true` to restore the previous behaviour. Leave `manage_package` off when
+  doing so, or the file and the package both own the CLI plugin path.
+
+**Bugfixes**
+
+* **`/var/lib/compose` no longer depends on the download.** `dockerinstall::webservice` writes the
+  project directory and its secrets under `dockerinstall::params::compose_libdir`, and
+  `dockerinstall::composeservice` exempts the basedir itself from the directories it creates, so
+  the only declaration of `/var/lib/compose` was in `dockerinstall::compose` - which until now
+  could not be included without also taking the binary download. Puppet does not create missing
+  parent directories, so a host that got Compose from the package had nowhere for the projects to
+  land. The directories are now declared independently of both the binary and the package.
+
 ## Release 0.38.0
 
 **Breaking changes**
