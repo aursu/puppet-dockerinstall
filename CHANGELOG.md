@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## Release 0.39.1
+
+**Bugfixes**
+
+* `Dockerinstall::Version` rejected Docker 29.x and minor releases above 5 (for example
+  `5:29.10.0-1~ubuntu.24.04~noble`), so pinning a current Docker CE version failed catalogue
+  compilation. The pattern now accepts majors 23 to 29 with minor 0 to 10.
+
 ## Release 0.39.0
 
 **Breaking changes**
