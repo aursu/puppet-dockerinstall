@@ -11,8 +11,9 @@ All notable changes to this project will be documented in this file.
   `ensure`); `dockerinstall::profile::podman` contains all three, runc before Podman. Nothing else
   changes: the classes are new and nothing includes them.
 
-  `dockerinstall::runc` is not for a host with Docker CE from `dockerinstall::install`: the
-  `containerd.io` package bundles runc and obsoletes the OS package.
+  **Podman and Docker CE do not share a Rocky 8 host.** Podman 4.9 requires `runc >= 1.0.0-57`;
+  `containerd.io` from the Docker CE repository conflicts with and obsoletes the OS `runc`, and its
+  own unversioned `runc` does not satisfy the requirement, so dnf refuses the combination.
 
 ## Release 0.39.1
 

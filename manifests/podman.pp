@@ -4,6 +4,11 @@
 # (`dockerinstall::runc`) and pulls `conmon`, `containers-common` and the network stack as
 # package dependencies.
 #
+# Podman and Docker CE do not share a Rocky 8 host: Podman 4.9 requires `runc >= 1.0.0-57`,
+# and `containerd.io` from the Docker CE repository conflicts with and obsoletes the OS `runc`
+# while its own unversioned `runc` does not satisfy that requirement (checked with dnf on
+# Rocky 8.10, 2026-12-24).
+#
 # @param package_name
 #   The OS package to manage.
 # @param ensure
