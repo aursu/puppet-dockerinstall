@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## Release 0.40.0
+
+**Features**
+
+* **Podman from the OS repositories, one class per component.** `dockerinstall::podman`,
+  `dockerinstall::skopeo` and `dockerinstall::runc` each manage one package (`package_name`,
+  `ensure`); `dockerinstall::profile::podman` contains all three, runc before Podman. Nothing else
+  changes: the classes are new and nothing includes them.
+
+  **Podman and Docker CE do not share a Rocky 8 host.** Podman 4.9 requires `runc >= 1.0.0-57`;
+  `containerd.io` from the Docker CE repository conflicts with and obsoletes the OS `runc`, and its
+  own unversioned `runc` does not satisfy the requirement, so dnf refuses the combination.
+
 ## Release 0.39.1
 
 **Bugfixes**
